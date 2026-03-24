@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10%;
+            margin:0;
+            background:#eee;
+            height:100vh;
+        }
+        
+    
+      .scroll{
+        position:relative;
+display:flex;
+align-items:center;
+      }
+      img{
+        width:450px;
+border-radius:6px;
+      }
+        
+         
+           
+      
+       
+
+    </style>
+    <div class="scroll" >
+        <button onclick="prev()" ><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+</svg></button>
+        <img src="p17.jpg" id="slider">
+        <button onclick="Next()"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+</svg></button>
+
+    </div>
+    <script>
+        const img=["p17.jpg","p14.jpg","p15.jpg","p16.jpg"];
+        let index=0;
+        const slider=document.getElementById("slider");
+        const showimg=()=>{
+               slider.src=img[index] 
+                
+        }
+        const prev=()=>{
+            index=(index-1+img.length)%img.length;
+            showimg();
+        };
+        const Next=()=>{
+            index=(index+1)%img.length;
+            showimg();
+        };
+        // setInterval(()=>{
+        //     Next()
+        // },2000)
+
+    </script>
+
+
+</body>
+</html>
